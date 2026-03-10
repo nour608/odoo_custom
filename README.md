@@ -1,8 +1,6 @@
 # Fraco HR Extension — `hr_fraco`
 
-Odoo 19 custom HR module for Fraco. Built as a learning project covering
-models, views, data files, security, wizards, and reports.
-
+Odoo 19 custom HR module for Fraco.
 ---
 
 ## Module Structure
