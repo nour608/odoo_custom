@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo applicant to show recruitment pipeline -->
+    <record id="applicant_new" model="hr.applicant">
+        <field name="partner_name">Hassan Adel</field>
+        <field name="email_from">hassan.adel@email.com</field>
+        <field name="job_id" ref="job_hr_officer"/>
+        <field name="department_id" ref="dept_hr"/>
+        <field name="stage_id" ref="stage_interview_hr"/>
+    </record>
+</odoo>

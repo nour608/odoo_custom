@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dept_hr" model="hr.department">
+        <field name="name">HR</field>
+    </record>
+
+    <record id="dept_finance" model="hr.department">
+        <field name="name">Finance</field>
+    </record>
+
+    <record id="dept_operations" model="hr.department">
+        <field name="name">Operations</field>
+    </record>
+
+    <record id="dept_engineering" model="hr.department">
+        <field name="name">Engineering</field>
+    </record>
+
+    <record id="dept_procurement" model="hr.department">
+        <field name="name">Procurement</field>
+    </record>
+</odoo>

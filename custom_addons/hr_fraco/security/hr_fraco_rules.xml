@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HR Admin sees ALL employees -->
+    <record id="rule_employee_admin" model="ir.rule">
+        <field name="name">HR Admin: See All Employees</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="groups" eval="[(4, ref('hr_fraco.group_hr_fraco_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+
+    <!-- Manager sees only their department -->
+    <record id="rule_employee_manager" model="ir.rule">
+        <field name="name">HR Manager: See Own Department</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="groups" eval="[(4, ref('hr_fraco.group_hr_fraco_manager'))]"/>
+        <field name="domain_force">
+            ['|',
+                ('department_id.manager_id.user_id', '=', user.id),
+                ('user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+    </record>
+
+    <!-- Employee sees only themselves -->
+    <record id="rule_employee_self" model="ir.rule">
+        <field name="name">Employee: See Only Self</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="groups" eval="[(4, ref('hr_fraco.group_hr_fraco_employee'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+    </record>
+</odoo>

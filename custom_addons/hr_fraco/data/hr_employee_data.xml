@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CEO -->
+    <record id="employee_ceo" model="hr.employee">
+        <field name="name">Khaled Fraco</field>
+        <field name="job_id" ref="job_project_manager"/>
+        <field name="department_id" ref="dept_operations"/>
+        <field name="work_email">khaled@fraco.com</field>
+        <field name="national_id">10000000000001</field>
+        <field name="hire_source">direct</field>
+        <field name="emergency_contact">Layla Fraco</field>
+        <field name="emergency_phone">+20 100 000 0001</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+
+    <!-- HR Manager -->
+    <record id="employee_hr_manager" model="hr.employee">
+        <field name="name">Nadia Mahmoud</field>
+        <field name="job_id" ref="job_hr_manager"/>
+        <field name="department_id" ref="dept_hr"/>
+        <field name="parent_id" ref="employee_ceo"/>
+        <field name="work_email">nadia@fraco.com</field>
+        <field name="national_id">10000000000002</field>
+        <field name="hire_source">referral</field>
+        <field name="emergency_contact">Ahmed Mahmoud</field>
+        <field name="emergency_phone">+20 100 000 0002</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+
+    <!-- Site Engineer -->
+    <record id="employee_engineer" model="hr.employee">
+        <field name="name">Youssef Samir</field>
+        <field name="job_id" ref="job_site_engineer"/>
+        <field name="department_id" ref="dept_engineering"/>
+        <field name="parent_id" ref="employee_ceo"/>
+        <field name="work_email">youssef@fraco.com</field>
+        <field name="national_id">10000000000003</field>
+        <field name="hire_source">website</field>
+        <field name="emergency_contact">Mona Samir</field>
+        <field name="emergency_phone">+20 100 000 0003</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+
+    <!-- Accountant -->
+    <record id="employee_accountant" model="hr.employee">
+        <field name="name">Sara Mohamed</field>
+        <field name="job_id" ref="job_accountant"/>
+        <field name="department_id" ref="dept_finance"/>
+        <field name="parent_id" ref="employee_ceo"/>
+        <field name="work_email">sara@fraco.com</field>
+        <field name="national_id">10000000000004</field>
+        <field name="hire_source">agency</field>
+        <field name="emergency_contact">Mohamed Kamal</field>
+        <field name="emergency_phone">+20 100 000 0004</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+
+    <!-- Procurement Officer -->
+    <record id="employee_procurement" model="hr.employee">
+        <field name="name">Mona Tarek</field>
+        <field name="job_id" ref="job_procurement_officer"/>
+        <field name="department_id" ref="dept_procurement"/>
+        <field name="parent_id" ref="employee_ceo"/>
+        <field name="work_email">mona@fraco.com</field>
+        <field name="national_id">10000000000005</field>
+        <field name="hire_source">referral</field>
+        <field name="emergency_contact">Tarek Samir</field>
+        <field name="emergency_phone">+20 100 000 0005</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+
+    <!-- HR Officer -->
+    <record id="employee_hr_officer" model="hr.employee">
+        <field name="name">Omar Ali</field>
+        <field name="job_id" ref="job_hr_officer"/>
+        <field name="department_id" ref="dept_hr"/>
+        <field name="parent_id" ref="employee_hr_manager"/>
+        <field name="work_email">omar@fraco.com</field>
+        <field name="national_id">10000000000006</field>
+        <field name="hire_source">direct</field>
+        <field name="emergency_contact">Sara Ali</field>
+        <field name="emergency_phone">+20 100 000 0006</field>
+        <field name="resource_calendar_id" ref="work_schedule_standard"/>
+    </record>
+</odoo>

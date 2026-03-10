@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Extend the standard employee list (tree) view to add our custom columns.
+
+        optional="show" / optional="hide" gives users a toggle button in the
+        list header to show/hide each column — they don't clutter the view by default.
+    -->
+    <record id="hr_employee_view_list_fraco" model="ir.ui.view">
+        <field name="name">hr.employee.list.fraco</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_code" optional="show"/>
+                <!--
+                    display_info = "Name | Job | Department"
+                    Useful for Quick copy-paste into reports or emails.
+                    Hidden by default (optional="hide") since it's redundant
+                    when the other columns are visible.
+                -->
+                <field name="display_info" optional="hide" string="Summary"/>
+                <field name="resource_calendar_id" optional="show" string="Work Schedule"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_form_fraco" model="ir.ui.view">
+        <field name="name">hr.employee.form.fraco</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Fraco Info" name="fraco_info">
+                    <group string="Employee Details">
+                        <field name="employee_code"/>
+                        <field name="years_of_experience"/>
+                        <field name="hire_source"
+                            groups="hr_fraco.group_hr_fraco_admin,
+                                    hr_fraco.group_hr_fraco_manager"/>
+                    </group>
+                    <group string="Personal Details">
+                        <!-- National ID only visible to HR Admin -->
+                        <field name="national_id"
+                            groups="hr_fraco.group_hr_fraco_admin"/>
+                    </group>
+                    <group string="Emergency Contact">
+                        <field name="emergency_contact"/>
+                        <field name="emergency_phone"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

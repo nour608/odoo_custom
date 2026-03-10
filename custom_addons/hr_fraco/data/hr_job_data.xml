@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="job_hr_manager" model="hr.job">
+        <field name="name">HR Manager</field>
+        <field name="department_id" ref="dept_hr"/>
+    </record>
+
+    <record id="job_hr_officer" model="hr.job">
+        <field name="name">HR Officer</field>
+        <field name="department_id" ref="dept_hr"/>
+    </record>
+
+    <record id="job_site_engineer" model="hr.job">
+        <field name="name">Site Engineer</field>
+        <field name="department_id" ref="dept_engineering"/>
+    </record>
+
+    <record id="job_project_manager" model="hr.job">
+        <field name="name">Project Manager</field>
+        <field name="department_id" ref="dept_operations"/>
+    </record>
+
+    <record id="job_accountant" model="hr.job">
+        <field name="name">Accountant</field>
+        <field name="department_id" ref="dept_finance"/>
+    </record>
+
+    <record id="job_procurement_officer" model="hr.job">
+        <field name="name">Procurement Officer</field>
+        <field name="department_id" ref="dept_procurement"/>
+    </record>
+</odoo>

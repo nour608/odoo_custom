@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        This report is bound to hr.attendance so it appears in the Print menu
+        on the Attendance list view.
+    -->
+    <record id="action_report_attendance" model="ir.actions.report">
+        <field name="name">Attendance Report</field>
+        <field name="model">hr.attendance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_fraco.report_attendance</field>
+        <field name="report_file">hr_fraco.report_attendance</field>
+        <field name="binding_model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_attendance">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Attendance Report</h2>
+
+                    <t t-if="not rows">
+                        <p class="text-muted">No attendance records found.</p>
+                    </t>
+
+                    <t t-foreach="rows" t-as="row">
+                        <h4 class="mt-4">
+                            <t t-esc="row['employee'].name"/>
+                            <small class="text-muted ms-2">
+                                — <t t-esc="row['department']"/>
+                            </small>
+                        </h4>
+
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th class="text-end">Hours Worked</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="row['records']" t-as="att">
+                                    <td>
+                                        <!--
+                                            t-esc on a datetime prints an ugly string.
+                                            We use Python's strftime to format it nicely.
+                                            att.check_in is a Python datetime object in UTC;
+                                            Odoo handles timezone display automatically.
+                                        -->
+                                        <t t-esc="att.check_in and att.check_in.strftime('%Y-%m-%d %H:%M') or '—'"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="att.check_out and att.check_out.strftime('%Y-%m-%d %H:%M') or 'Not checked out'"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="'%.2f' % att.worked_hours"/>h
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-secondary">
+                                    <td colspan="2"><strong>Total</strong></td>
+                                    <td class="text-end">
+                                        <strong><t t-esc="'%.2f' % row['total_hours']"/>h</strong>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

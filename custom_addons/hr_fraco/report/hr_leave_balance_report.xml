@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_leave_balance" model="ir.actions.report">
+        <field name="name">Leave Balance Report</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_fraco.report_leave_balance</field>
+        <field name="report_file">hr_fraco.report_leave_balance</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+        <!-- landscape=True makes the PDF horizontal — useful for wide tables -->
+        <field name="print_report_name">'Leave Balance Report'</field>
+    </record>
+
+    <template id="report_leave_balance">
+        <t t-call="web.html_container">
+            <!--
+                data-landscape="1" renders the PDF in landscape orientation.
+                Needed here because we have multiple leave-type columns.
+            -->
+            <t t-call="web.external_layout" t-lang="en_US">
+                <div class="page" style="font-size: 11px;">
+                    <h2>Leave Balance Report</h2>
+                    <p class="text-muted">
+                        Shows approved allocations vs. leaves taken for each employee.
+                        Only leave types that require allocation are shown.
+                    </p>
+
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <!--
+                                    t-foreach on <th> creates one column header per leave type.
+                                    Each column shows: Allocated / Taken / Remaining
+                                -->
+                                <th t-foreach="leave_types" t-as="lt" class="text-center">
+                                    <t t-esc="lt.name"/>
+                                    <br/>
+                                    <small class="text-muted">Alloc / Taken / Left</small>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="rows" t-as="row">
+                                <td><t t-esc="row['employee'].name"/></td>
+                                <td><t t-esc="row['department']"/></td>
+                                <td
+                                    t-foreach="row['balances']"
+                                    t-as="bal"
+                                    class="text-center"
+                                >
+                                    <!--
+                                        t-attf-class lets you build a class string with expressions.
+                                        We colour the remaining days red if negative (over-leave).
+                                    -->
+                                    <span
+                                        t-attf-class="#{bal['remaining'] &lt; 0 and 'text-danger' or ''}"
+                                    >
+                                        <t t-esc="bal['allocated']"/> /
+                                        <t t-esc="bal['taken']"/> /
+                                        <strong><t t-esc="bal['remaining']"/></strong>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

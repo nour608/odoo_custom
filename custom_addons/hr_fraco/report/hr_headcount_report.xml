@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        ir.actions.report: tells Odoo this is a printable report.
+        - model: the model this report "belongs to" (used for access rights and binding)
+        - report_type: qweb-pdf renders via wkhtmltopdf; qweb-html stays in browser
+        - report_name: must match the QWeb template id below (module.template_id)
+        - binding_model_id + binding_type="report": makes the report appear
+          in the "Print" dropdown on the hr.employee list view
+    -->
+    <record id="action_report_headcount" model="ir.actions.report">
+        <field name="name">Headcount Report</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_fraco.report_headcount</field>
+        <field name="report_file">hr_fraco.report_headcount</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!--
+        QWeb template. The id must match report_name above.
+
+        t-call="web.html_container"   → standard Odoo PDF wrapper
+        t-call="web.external_layout" → adds company header/footer/logo
+
+        Variables available here come from _get_report_values():
+            report_lines, total
+    -->
+    <template id="report_headcount">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Employee Headcount Report</h2>
+
+                    <t t-foreach="report_lines" t-as="line">
+                        <h4 class="mt-4">
+                            <t t-esc="line['dept_name']"/>
+                            <span class="badge bg-secondary ms-2">
+                                <t t-esc="line['count']"/>
+                            </span>
+                        </h4>
+
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Job Position</th>
+                                    <th>Work Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--
+                                    t-foreach iterates over a list or recordset.
+                                    t-as sets the loop variable name.
+                                    t-esc escapes the value (safe output, prevents XSS).
+                                    t-out is the newer alias for t-esc in Odoo 16+.
+                                -->
+                                <tr t-foreach="line['employees']" t-as="emp">
+                                    <td><t t-esc="emp.name"/></td>
+                                    <td><t t-esc="emp.job_id.name or '—'"/></td>
+                                    <td><t t-esc="emp.work_email or '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+
+                    <div class="mt-4 text-end">
+                        <strong>Total Employees: <t t-esc="total"/></strong>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

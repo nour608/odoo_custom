@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_admin,hr.employee.admin,model_hr_employee,hr_fraco.group_hr_fraco_admin,1,1,1,1
+access_hr_employee_manager,hr.employee.manager,model_hr_employee,hr_fraco.group_hr_fraco_manager,1,1,0,0
+access_hr_employee_user,hr.employee.user,model_hr_employee,hr_fraco.group_hr_fraco_employee,1,0,0,0
+access_hr_schedule_wizard_admin,hr.schedule.wizard.admin,model_hr_schedule_wizard,hr_fraco.group_hr_fraco_admin,1,1,1,1
+access_hr_schedule_wizard_manager,hr.schedule.wizard.manager,model_hr_schedule_wizard,hr_fraco.group_hr_fraco_manager,1,1,1,1

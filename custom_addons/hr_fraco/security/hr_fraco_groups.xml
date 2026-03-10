@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        NOTE — Odoo 19 removed category_id from res.groups.
+        Groups can no longer be grouped under a custom category in Settings.
+        They will appear under the module name automatically.
+
+        implied_ids is ONE-DIRECTIONAL:
+        Being in group_hr_fraco_admin grants hr.group_hr_manager rights.
+        The reverse is NOT true — so we explicitly add the admin user here.
+
+        In Odoo 19, the field to add users to a group is 'user_ids' (was 'users').
+    -->
+
+    <!-- Group: HR Admin — full access -->
+    <record id="group_hr_fraco_admin" model="res.groups">
+        <field name="name">HR Admin</field>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Group: HR Manager — team management -->
+    <record id="group_hr_fraco_manager" model="res.groups">
+        <field name="name">HR Manager</field>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <!-- Group: Employee — self service only -->
+    <record id="group_hr_fraco_employee" model="res.groups">
+        <field name="name">HR Employee</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

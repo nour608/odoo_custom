@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Egypt Official Public Holidays — 2025
+        Using model: resource.calendar.leaves
+
+        These are "global leaves" attached to the company work schedule.
+        When resource_id is not set, the leave applies to ALL employees
+        using that calendar — no need to assign per person.
+
+        Egyptian Labor Law (Law No. 12 of 2003) defines these fixed holidays.
+        Islamic holidays (Eid, Islamic New Year, Prophet's Birthday) are NOT
+        included here because their dates change yearly based on the lunar calendar
+        and must be added manually each year.
+    -->
+
+    <!-- January 1 — New Year's Day -->
+    <record id="holiday_new_year_2025" model="resource.calendar.leaves">
+        <field name="name">New Year's Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-01-01 00:00:00</field>
+        <field name="date_to">2025-01-01 23:59:59</field>
+    </record>
+
+    <!-- January 7 — Coptic Christmas -->
+    <record id="holiday_coptic_christmas_2025" model="resource.calendar.leaves">
+        <field name="name">Coptic Christmas</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-01-07 00:00:00</field>
+        <field name="date_to">2025-01-07 23:59:59</field>
+    </record>
+
+    <!-- January 25 — Revolution Day (25 January) -->
+    <record id="holiday_jan25_2025" model="resource.calendar.leaves">
+        <field name="name">25 January Revolution Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-01-25 00:00:00</field>
+        <field name="date_to">2025-01-25 23:59:59</field>
+    </record>
+
+    <!-- April 25 — Sinai Liberation Day -->
+    <record id="holiday_sinai_liberation_2025" model="resource.calendar.leaves">
+        <field name="name">Sinai Liberation Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-04-25 00:00:00</field>
+        <field name="date_to">2025-04-25 23:59:59</field>
+    </record>
+
+    <!-- May 1 — Labour Day -->
+    <record id="holiday_labour_day_2025" model="resource.calendar.leaves">
+        <field name="name">Labour Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-05-01 00:00:00</field>
+        <field name="date_to">2025-05-01 23:59:59</field>
+    </record>
+
+    <!-- June 30 — June 30 Revolution Day -->
+    <record id="holiday_jun30_2025" model="resource.calendar.leaves">
+        <field name="name">30 June Revolution Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-06-30 00:00:00</field>
+        <field name="date_to">2025-06-30 23:59:59</field>
+    </record>
+
+    <!-- July 23 — Revolution Day -->
+    <record id="holiday_jul23_2025" model="resource.calendar.leaves">
+        <field name="name">23 July Revolution Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-07-23 00:00:00</field>
+        <field name="date_to">2025-07-23 23:59:59</field>
+    </record>
+
+    <!-- October 6 — Armed Forces Day -->
+    <record id="holiday_armed_forces_2025" model="resource.calendar.leaves">
+        <field name="name">Armed Forces Day</field>
+        <field name="calendar_id" ref="work_schedule_standard"/>
+        <field name="date_from">2025-10-06 00:00:00</field>
+        <field name="date_to">2025-10-06 23:59:59</field>
+    </record>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        IMPORTANT — Why allocations have no state field:
+        In Odoo 19, hr.leave.allocation.create() raises UserError if you try to
+        set state to anything other than 'confirm' on creation.
+        Allocations are created in 'confirm' state (awaiting approval).
+        After install, go to: Time Off > Managers > Allocations → select all → Approve.
+    -->
+
+    <!-- ===================== ACCRUAL PLAN ===================== -->
+
+    <record id="accrual_plan_annual_21" model="hr.leave.accrual.plan">
+        <field name="name">Annual Leave — Egypt Standard (21 days/year)</field>
+        <!-- Tie this plan to Annual Leave so it appears as the default -->
+        <field name="time_off_type_id" ref="leave_type_annual"/>
+        <field name="can_be_carryover">True</field>
+        <field name="level_ids">
+            <record id="accrual_level_annual_21" model="hr.leave.accrual.level">
+                <!-- Start accruing immediately (0 months after hire) -->
+                <field name="start_count">0</field>
+                <field name="start_type">month</field>
+                <!-- 21 days / 12 months = 1.75 days per month -->
+                <field name="added_value">1.75</field>
+                <field name="added_value_type">day</field>
+                <field name="frequency">monthly</field>
+                <!-- Cap at 21 days so unused days don't stack forever -->
+                <field name="cap_accrued_time">True</field>
+                <field name="maximum_leave">21</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="allocation_annual_ceo" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Khaled Fraco</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_ceo"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_annual_hr_manager" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Nadia Mahmoud</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_hr_manager"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_annual_engineer" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Youssef Samir</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_engineer"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_annual_accountant" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Sara Mohamed</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_accountant"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_annual_procurement" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Mona Tarek</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_procurement"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_annual_hr_officer" model="hr.leave.allocation">
+        <field name="name">Annual Leave 2025 — Omar Ali</field>
+        <field name="holiday_status_id" ref="leave_type_annual"/>
+        <field name="employee_id" ref="employee_hr_officer"/>
+        <field name="allocation_type">accrual</field>
+        <field name="accrual_plan_id" ref="accrual_plan_annual_21"/>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_ceo" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Khaled Fraco</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_ceo"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_hr_manager" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Nadia Mahmoud</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_hr_manager"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_engineer" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Youssef Samir</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_engineer"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_accountant" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Sara Mohamed</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_accountant"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_procurement" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Mona Tarek</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_procurement"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+    <record id="allocation_emergency_hr_officer" model="hr.leave.allocation">
+        <field name="name">Emergency Leave 2025 — Omar Ali</field>
+        <field name="holiday_status_id" ref="leave_type_emergency"/>
+        <field name="employee_id" ref="employee_hr_officer"/>
+        <field name="allocation_type">regular</field>
+        <field name="number_of_days">6</field>
+        <field name="date_from">2025-01-01</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        In Odoo 19, requires_allocation and employee_requests are Boolean fields.
+        In Odoo 16/17 they were Selection fields with values 'yes'/'no'.
+        Using eval="True/False" here — do NOT use 'yes'/'no' strings:
+        bool('no') == True in Python, which would silently set the wrong value.
+    -->
+    <record id="leave_type_annual" model="hr.leave.type">
+        <field name="name">Annual Leave</field>
+        <field name="requires_allocation" eval="True"/>
+        <field name="employee_requests" eval="True"/>
+        <field name="leave_validation_type">both</field>
+    </record>
+
+    <record id="leave_type_sick" model="hr.leave.type">
+        <field name="name">Sick Leave</field>
+        <field name="requires_allocation" eval="False"/>
+        <field name="employee_requests" eval="True"/>
+        <field name="leave_validation_type">hr</field>
+    </record>
+
+    <record id="leave_type_unpaid" model="hr.leave.type">
+        <field name="name">Unpaid Leave</field>
+        <field name="requires_allocation" eval="False"/>
+        <field name="employee_requests" eval="True"/>
+        <field name="leave_validation_type">both</field>
+    </record>
+
+    <record id="leave_type_emergency" model="hr.leave.type">
+        <field name="name">Emergency Leave</field>
+        <field name="requires_allocation" eval="True"/>
+        <field name="employee_requests" eval="True"/>
+        <field name="leave_validation_type">hr</field>
+    </record>
+</odoo>
